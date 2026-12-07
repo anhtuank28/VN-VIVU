@@ -64,7 +64,7 @@ module.exports.index = async (req, res) => {
     }
 
     return res.render("client/pages/quiz.pug", {
-      pageTitle: "Trắc nghiệm Gu Du lịch | TuanViVu",
+      pageTitle: "Trắc nghiệm Gu Du lịch | VNVIVU",
       questions: quizHelper.QUIZ_QUESTIONS,
       initialResult
     });

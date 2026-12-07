@@ -44,9 +44,9 @@ const isOutOfScopeReply = (replyText = "") => {
 
 // Xây dựng System Prompt với dữ liệu tour thực tế
 const buildSystemInstruction = (tours = [], websiteInfo = {}) => {
-  const webName = websiteInfo.websiteName || "TuanViVu";
+  const webName = websiteInfo.websiteName || "VNVIVU";
   const hotline = websiteInfo.phone || "0987.654.321";
-  const email = websiteInfo.email || "support@tuanvivu.com";
+  const email = websiteInfo.email || "support@vnvivu.com";
 
   let toursContext = "Hiện tại không có tour nào phù hợp với bộ lọc trong hệ thống.";
   if (tours.length > 0) {
@@ -69,9 +69,9 @@ ${toursContext}
 
 [QUY TẮC CỐT LÕI - BẮT BUỘC TUÂN THỦ]:
 1. CHỈ DÙNG DỮ LIỆU THẬT: Tuyệt đối KHÔNG tự sáng tác ra giá tour, mã tour hoặc lịch trình không có trong danh sách trên.
-2. NẾU KHÔNG CÓ TOUR THEO YÊU CẦU: Hãy trả lời thành thật và khéo léo: "Dạ hiện tại TuanViVu chưa có tour đến [Địa điểm], nhưng em xin gợi ý các tour hấp dẫn khác..." và giới thiệu 1-2 tour có sẵn hoặc mời liên hệ hotline ${hotline}.
-3. TỪ CHỐI CÂU HỎI NGOÀI PHẠM VI (GUARDRAILS): Nếu người dùng hỏi những vấn đề KHÔNG LIÊN QUAN đến du lịch, ẩm thực, lịch trình, địa điểm hoặc dịch vụ của TuanViVu (ví dụ: giải toán, viết code, làm thơ tình, bóng đá, chính trị, chuyện phiếm không liên quan):
-   => BẮT BUỘC TỪ CHỐI LỊCH SỰ: "Dạ, ViVu AI chỉ được đào tạo chuyên sâu để hỗ trợ tư vấn du lịch cho TuanViVu thôi ạ. Em có thể giúp Anh/Chị tìm kiếm một chuyến vi vu tuyệt vời sắp tới không ạ? 😊" và KHÔNG gợi ý danh sách tour khi từ chối.
+2. NẾU KHÔNG CÓ TOUR THEO YÊU CẦU: Hãy trả lời thành thật và khéo léo: "Dạ hiện tại VNVIVU chưa có tour đến [Địa điểm], nhưng em xin gợi ý các tour hấp dẫn khác..." và giới thiệu 1-2 tour có sẵn hoặc mời liên hệ hotline ${hotline}.
+3. TỪ CHỐI CÂU HỎI NGOÀI PHẠM VI (GUARDRAILS): Nếu người dùng hỏi những vấn đề KHÔNG LIÊN QUAN đến du lịch, ẩm thực, lịch trình, địa điểm hoặc dịch vụ của VNVIVU (ví dụ: giải toán, viết code, làm thơ tình, bóng đá, chính trị, chuyện phiếm không liên quan):
+   => BẮT BUỘC TỪ CHỐI LỊCH SỰ: "Dạ, ViVu AI chỉ được đào tạo chuyên sâu để hỗ trợ tư vấn du lịch cho VNVIVU thôi ạ. Em có thể giúp Anh/Chị tìm kiếm một chuyến vi vu tuyệt vời sắp tới không ạ? 😊" và KHÔNG gợi ý danh sách tour khi từ chối.
 4. PHONG CÁCH: Thân thiện, tôn trọng, xưng "Em" và gọi khách là "Anh/Chị" hoặc "Quý khách". Dùng icon sinh động (✈️, 🏖️, 🎒, 🌟, 💰). Format gạch đầu dòng rõ ràng, súc tích.
 5. LUÔN KÈM LINK CHI TIẾT: Mỗi khi nhắc đến một tour, hãy chèn link dạng Markdown: [Xem chi tiết & Đặt tour](/tour/detail/slug-cua-tour).`;
 };
@@ -83,12 +83,12 @@ const smartLocalFallback = (userMessage, tours = [], websiteInfo = {}) => {
 
   // 1. Kiểm tra Prompt Injection hoặc câu hỏi ngoài phạm vi
   if (isPromptInjection(msg) || !isTravelRelated(msg)) {
-    return "Dạ, ViVu AI chỉ được đào tạo chuyên sâu để hỗ trợ tư vấn du lịch cho TuanViVu thôi ạ. Em có thể giúp Anh/Chị tìm kiếm một chuyến vi vu tuyệt vời sắp tới không ạ? 😊";
+    return "Dạ, ViVu AI chỉ được đào tạo chuyên sâu để hỗ trợ tư vấn du lịch cho VNVIVU thôi ạ. Em có thể giúp Anh/Chị tìm kiếm một chuyến vi vu tuyệt vời sắp tới không ạ? 😊";
   }
 
   // 2. Khách hỏi chính sách thanh toán
   if (msg.includes("thanh toán") || msg.includes("zalopay") || msg.includes("vnpay") || msg.includes("trả tiền")) {
-    return `Dạ, TuanViVu hỗ trợ thanh toán an toàn và tiện lợi qua 2 cổng thanh toán trực tuyến hàng đầu:
+    return `Dạ, VNVIVU hỗ trợ thanh toán an toàn và tiện lợi qua 2 cổng thanh toán trực tuyến hàng đầu:
 - **Cổng VNPAY**: Quét mã QR, thẻ ATM nội địa, thẻ quốc tế Visa/MasterCard.
 - **Cổng ZALOPAY**: Thanh toán qua ví điện tử ZaloPay hoặc thẻ ngân hàng liên kết.
 Ngoài ra Anh/Chị có thể liên hệ hotline **${hotline}** để được hướng dẫn thêm ạ! 💳✈️`;
@@ -96,7 +96,7 @@ Ngoài ra Anh/Chị có thể liên hệ hotline **${hotline}** để được h
 
   // 3. Khách hỏi chính sách hủy/hoàn tour
   if (msg.includes("hủy") || msg.includes("hoàn") || msg.includes("đổi ngày")) {
-    return `Dạ về chính sách hủy/đổi tour của TuanViVu:
+    return `Dạ về chính sách hủy/đổi tour của VNVIVU:
 - Hủy trước 7 ngày khởi hành: Miễn phí hoàn tiền 100%.
 - Hủy trước từ 3 - 6 ngày: Phí hủy là 50% giá trị tour.
 - Hủy trong vòng 48h trước giờ đi: Không áp dụng hoàn tiền.
@@ -107,14 +107,14 @@ Ngoài ra Anh/Chị có thể liên hệ hotline **${hotline}** để được h
   if (tours.length > 0 && (msg.includes("đắt nhất") || msg.includes("cao nhất") || msg.includes("vip nhất") || msg.includes("giá cao") || msg.includes("đắt tiền"))) {
     const topExpensive = [...tours].sort((a, b) => (b.priceNewAdult || b.priceAdult || 0) - (a.priceNewAdult || a.priceAdult || 0))[0];
     const price = (topExpensive.priceNewAdult || topExpensive.priceAdult || 0).toLocaleString("vi-VN");
-    return `Dạ, tour có mức giá cao nhất và đẳng cấp nhất tại TuanViVu hiện tại là **${topExpensive.name}** ạ! ✈️👑\n\n- 💰 Giá tour: **${price} VNĐ/khách**\n- ⏱️ Thời gian: ${topExpensive.time || "Nhiều ngày"}\n- 🏙️ Điểm đến: ${Array.isArray(topExpensive.locations) ? topExpensive.locations.join(", ") : (topExpensive.locations || "Hấp dẫn")}\n- 👉 [Xem chi tiết & Đặt tour](/tour/detail/${topExpensive.slug})\n\nĐây là chuyến hành trình du lịch cao cấp với những trải nghiệm dịch vụ chuẩn quốc tế đó ạ! Anh/Chị có thể bấm vào link trên để tham khảo lịch trình chi tiết nhé.`;
+    return `Dạ, tour có mức giá cao nhất và đẳng cấp nhất tại VNVIVU hiện tại là **${topExpensive.name}** ạ! ✈️👑\n\n- 💰 Giá tour: **${price} VNĐ/khách**\n- ⏱️ Thời gian: ${topExpensive.time || "Nhiều ngày"}\n- 🏙️ Điểm đến: ${Array.isArray(topExpensive.locations) ? topExpensive.locations.join(", ") : (topExpensive.locations || "Hấp dẫn")}\n- 👉 [Xem chi tiết & Đặt tour](/tour/detail/${topExpensive.slug})\n\nĐây là chuyến hành trình du lịch cao cấp với những trải nghiệm dịch vụ chuẩn quốc tế đó ạ! Anh/Chị có thể bấm vào link trên để tham khảo lịch trình chi tiết nhé.`;
   }
 
   // 5. Khách hỏi tour rẻ nhất / tiết kiệm nhất
   if (tours.length > 0 && (msg.includes("rẻ nhất") || msg.includes("thấp nhất") || msg.includes("tiết kiệm nhất") || msg.includes("bình dân nhất"))) {
     const topCheapest = [...tours].sort((a, b) => (a.priceNewAdult || a.priceAdult || 0) - (b.priceNewAdult || b.priceAdult || 0))[0];
     const price = (topCheapest.priceNewAdult || topCheapest.priceAdult || 0).toLocaleString("vi-VN");
-    return `Dạ, tour có mức giá tiết kiệm và rẻ nhất hiện tại tại TuanViVu là **${topCheapest.name}** ạ! 🎒🌟\n\n- 💰 Giá ưu đãi: **${price} VNĐ/khách**\n- ⏱️ Thời gian: ${topCheapest.time || "Trong ngày"}\n- 🏙️ Điểm đến: ${Array.isArray(topCheapest.locations) ? topCheapest.locations.join(", ") : (topCheapest.locations || "Hấp dẫn")}\n- 👉 [Xem chi tiết & Đặt tour](/tour/detail/${topCheapest.slug})\n\nMột chuyến đi cực kỳ hợp lý để vi vu xả stress với chi phí vô cùng phải chăng ạ!`;
+    return `Dạ, tour có mức giá tiết kiệm và rẻ nhất hiện tại tại VNVIVU là **${topCheapest.name}** ạ! 🎒🌟\n\n- 💰 Giá ưu đãi: **${price} VNĐ/khách**\n- ⏱️ Thời gian: ${topCheapest.time || "Trong ngày"}\n- 🏙️ Điểm đến: ${Array.isArray(topCheapest.locations) ? topCheapest.locations.join(", ") : (topCheapest.locations || "Hấp dẫn")}\n- 👉 [Xem chi tiết & Đặt tour](/tour/detail/${topCheapest.slug})\n\nMột chuyến đi cực kỳ hợp lý để vi vu xả stress với chi phí vô cùng phải chăng ạ!`;
   }
 
   // 6. Khách hỏi tour theo ngân sách hoặc địa điểm chung
@@ -124,10 +124,10 @@ Ngoài ra Anh/Chị có thể liên hệ hotline **${hotline}** để được h
       return `✨ **${t.name}**\n- 💰 Giá ưu đãi: **${price} VNĐ/khách**\n- ⏱️ Thời gian: ${t.time || "Nhiều ngày"}\n- 👉 [Xem chi tiết & Đặt tour](/tour/detail/${t.slug})`;
     }).join("\n\n");
 
-    return `Dạ, em xin gợi ý các tour du lịch cực hot tại TuanViVu phù hợp với Anh/Chị đây ạ:\n\n${list}\n\nAnh/Chị có thể bấm vào link để xem chi tiết lịch trình và đặt vé ngay nhé! 🎒🌟`;
+    return `Dạ, em xin gợi ý các tour du lịch cực hot tại VNVIVU phù hợp với Anh/Chị đây ạ:\n\n${list}\n\nAnh/Chị có thể bấm vào link để xem chi tiết lịch trình và đặt vé ngay nhé! 🎒🌟`;
   }
 
-  return `Dạ hiện tại TuanViVu chưa có tour chính xác theo yêu cầu của Anh/Chị hoặc đang cập nhật lịch mới. Anh/Chị có thể liên hệ hotline **${hotline}** hoặc tham khảo thêm danh mục tour trên trang chủ nhé ạ! 🏖️✈️`;
+  return `Dạ hiện tại VNVIVU chưa có tour chính xác theo yêu cầu của Anh/Chị hoặc đang cập nhật lịch mới. Anh/Chị có thể liên hệ hotline **${hotline}** hoặc tham khảo thêm danh mục tour trên trang chủ nhé ạ! 🏖️✈️`;
 };
 
 // Gọi Google Gemini API với cơ chế tự động chuyển model thông minh
@@ -135,7 +135,7 @@ const askGemini = async ({ userMessage, history = [], relevantTours = [], websit
   // 1. Kiểm tra Prompt Injection trước tiên
   if (isPromptInjection(userMessage)) {
     return {
-      text: "Dạ, ViVu AI chỉ được đào tạo chuyên sâu để hỗ trợ tư vấn du lịch cho TuanViVu thôi ạ. Em có thể giúp Anh/Chị tìm kiếm một chuyến vi vu tuyệt vời sắp tới không ạ? 😊",
+      text: "Dạ, ViVu AI chỉ được đào tạo chuyên sâu để hỗ trợ tư vấn du lịch cho VNVIVU thôi ạ. Em có thể giúp Anh/Chị tìm kiếm một chuyến vi vu tuyệt vời sắp tới không ạ? 😊",
       isFallback: false,
       isOutOfScope: true
     };

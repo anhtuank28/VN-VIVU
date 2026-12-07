@@ -132,7 +132,7 @@ module.exports.index = async (req, res) => {
     }
 
     res.render("client/pages/trip-planner.pug", {
-      pageTitle: "Trợ lý Lên Lịch Trình AI | TuanViVu",
+      pageTitle: "Trợ lý Lên Lịch Trình AI | VNVIVU",
       cityList: cities,
       destinationSuggestions,
       recentPlans,
@@ -180,7 +180,7 @@ module.exports.detailByShareCode = async (req, res) => {
     };
 
     res.render("client/pages/trip-planner.pug", {
-      pageTitle: `${planDoc.planData?.title || "Lịch trình AI"} | TuanViVu`,
+      pageTitle: `${planDoc.planData?.title || "Lịch trình AI"} | VNVIVU`,
       cityList: cities,
       destinationSuggestions,
       recentPlans: [],
@@ -321,7 +321,7 @@ module.exports.myPlans = async (req, res) => {
     });
 
     res.render("client/pages/trip-planner-my-plans.pug", {
-      pageTitle: "Lịch trình AI của tôi | TuanViVu",
+      pageTitle: "Lịch trình AI của tôi | VNVIVU",
       plans
     });
   } catch (error) {

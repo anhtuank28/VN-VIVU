@@ -14,18 +14,18 @@ module.exports.websiteInfo = async (req, res) => {
 
   if (!settingWebsiteInfo) {
     settingWebsiteInfo = {
-      websiteName: "TuanViVu",
+      websiteName: "VNVIVU",
       phone: "",
       email: "",
       address: "",
       logo: "",
       favicon: "",
-      footerDescription: "Khám phá thế giới qua những chuyến đi tuyệt vời cùng TuanVivu. Chúng tôi mang đến những trải nghiệm du lịch đẳng cấp và an toàn.",
+      footerDescription: "Khám phá thế giới qua những chuyến đi tuyệt vời cùng VNVIVU. Chúng tôi mang đến những trải nghiệm du lịch đẳng cấp và an toàn.",
       facebook: "https://www.facebook.com/anh.tuan.246083?mibextid=wwXIfr&mibextid=wwXIfr",
       instagram: "",
       twitter: "",
       youtube: "",
-      copyright: "© 2024 TuanVivu. All rights reserved."
+      copyright: "© 2024 VNVIVU. All rights reserved."
     };
   }
 

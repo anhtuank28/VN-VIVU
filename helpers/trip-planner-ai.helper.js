@@ -286,7 +286,7 @@ const analyzeDepartureAvailability = (rankedTours = [], preferences = {}) => {
         selectedCityName: departureCityName,
         requestedDestination: destination,
         availableDepartureCities: [],
-        message: `Hiện tại TuanViVu chưa có tour trọn gói nào đi ${destination} (bao gồm khởi hành từ ${departureCityName}). Hệ thống đã lập sẵn lịch trình tự túc chi tiết để bạn tham khảo:`
+        message: `Hiện tại VNVIVU chưa có tour trọn gói nào đi ${destination} (bao gồm khởi hành từ ${departureCityName}). Hệ thống đã lập sẵn lịch trình tự túc chi tiết để bạn tham khảo:`
       };
     }
 
@@ -297,7 +297,7 @@ const analyzeDepartureAvailability = (rankedTours = [], preferences = {}) => {
       selectedCityName: departureCityName,
       requestedDestination: isFlexibleDest ? "" : destination,
       availableDepartureCities,
-      message: `Hiện tại TuanViVu chưa có tour nào có điểm xuất phát tại ${departureCityName}. Dưới đây là các tour gợi ý${destText} nhưng khởi hành từ địa điểm khác${altNamesText} để bạn tham khảo:`
+      message: `Hiện tại VNVIVU chưa có tour nào có điểm xuất phát tại ${departureCityName}. Dưới đây là các tour gợi ý${destText} nhưng khởi hành từ địa điểm khác${altNamesText} để bạn tham khảo:`
     };
   }
 
@@ -309,7 +309,7 @@ const analyzeDepartureAvailability = (rankedTours = [], preferences = {}) => {
         selectedCityName: departureCityName,
         requestedDestination: destination,
         availableDepartureCities: [],
-        message: `Hiện tại TuanViVu chưa có tour trọn gói đi ${destination}. Bạn có thể tham khảo lịch trình tự túc chi tiết bên dưới:`
+        message: `Hiện tại VNVIVU chưa có tour trọn gói đi ${destination}. Bạn có thể tham khảo lịch trình tự túc chi tiết bên dưới:`
       };
     }
     return {
@@ -318,7 +318,7 @@ const analyzeDepartureAvailability = (rankedTours = [], preferences = {}) => {
       selectedCityName: departureCityName,
       requestedDestination: destination,
       availableDepartureCities,
-      message: `Hiện tại TuanViVu chưa có tour đi ${destination} khởi hành từ ${departureCityName}. Dưới đây là các tour đến ${destination} nhưng khởi hành từ địa điểm khác${altNamesText} để bạn tham khảo:`
+      message: `Hiện tại VNVIVU chưa có tour đi ${destination} khởi hành từ ${departureCityName}. Dưới đây là các tour đến ${destination} nhưng khởi hành từ địa điểm khác${altNamesText} để bạn tham khảo:`
     };
   }
 
@@ -371,7 +371,7 @@ const buildLocalFallbackPlan = (preferences, rankedTours, departureNotice = { ha
       tourId: topTour.tourId,
       reason: formatReason(
         topTour,
-        `Lịch trình ${topTour.time || `${days} ngày`} được đánh giá ${topTour.ratingAverage || 5}/5 sao bởi khách hàng TuanViVu.`
+        `Lịch trình ${topTour.time || `${days} ngày`} được đánh giá ${topTour.ratingAverage || 5}/5 sao bởi khách hàng VNVIVU.`
       ),
       matchScore: Math.min(98, Math.max(72, topTour.score))
     });
@@ -726,8 +726,8 @@ const generateTripPlan = async ({ preferences, allTours = [], cityMap = new Map(
 
   const nextRuleNum = 5 + (noTourRule ? 1 : 0) + (departureRule ? 1 : 0);
 
-  const systemInstruction = `Bạn là Chuyên gia Thiết kế Lịch trình Du lịch AI của hệ thống TuanViVu.
-Nhiệm vụ: Dựa vào yêu cầu của khách hàng và DANH SÁCH TOUR THỰC TẾ trong database TuanViVu, hãy lập một kế hoạch du lịch chi tiết từng ngày và chọn ra 1 đến 3 tour phù hợp nhất.
+  const systemInstruction = `Bạn là Chuyên gia Thiết kế Lịch trình Du lịch AI của hệ thống VNVIVU.
+Nhiệm vụ: Dựa vào yêu cầu của khách hàng và DANH SÁCH TOUR THỰC TẾ trong database VNVIVU, hãy lập một kế hoạch du lịch chi tiết từng ngày và chọn ra 1 đến 3 tour phù hợp nhất.
 
 [QUY TẮC BẮT BUỘC]
 1. CHỈ ĐƯỢC chọn tourId tồn tại trong danh sách tour thật được cung cấp bên dưới. Tuyệt đối KHÔNG tự bịa tourId hoặc giá tour.
@@ -776,7 +776,7 @@ ${nextRuleNum}. Trả về ĐÚNG định dạng JSON theo schema sau (không k�
 - Nhịp độ: ${paceDesc}
 - Ghi chú thêm: ${preferences.note || "Không có"}
 
-DANH SÁCH TOUR THỰC TẾ TRONG HỆ THỐNG TUANVIVU:
+DANH SÁCH TOUR THỰC TẾ TRONG HỆ THỐNG VNVIVU:
 ${JSON.stringify(toursContext, null, 2)}`;
 
   const candidateModels = [

@@ -372,7 +372,7 @@ module.exports.compare = async (req, res) => {
     }));
 
     return res.render("client/pages/tour-compare.pug", {
-      pageTitle: "So sánh Tour | TuanViVu",
+      pageTitle: "So sánh Tour | VNVIVU",
       compareData,
       suggestedTours
     });
