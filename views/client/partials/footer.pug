@@ -5,9 +5,10 @@ footer.footer
     .footer__grid
       .footer__col
         .footer__logo
-          a(href="/")
-            img(alt="" src="/assets/images/logo.png")
-        p.footer__desc #{settingWebsiteInfo.footerDescription ? settingWebsiteInfo.footerDescription : 'Khám phá thế giới qua những chuyến đi tuyệt vời cùng TuanVivu. Chúng tôi mang đến những trải nghiệm du lịch đẳng cấp và an toàn.'}
+          a(href="/" style="display: inline-flex; align-items: center; font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1;")
+            span(style="color: #38BDF8;") VN
+            span(style="color: #FFFFFF;") VIVU
+        p.footer__desc #{settingWebsiteInfo.footerDescription ? settingWebsiteInfo.footerDescription : 'Khám phá thế giới qua những chuyến đi tuyệt vời cùng VNVIVU. Chúng tôi mang đến những trải nghiệm du lịch đẳng cấp và an toàn.'}
         .footer__socials
           a(target="_blank" href=(settingWebsiteInfo.facebook ? settingWebsiteInfo.facebook : "#"))
             i.fa-brands.fa-facebook-f
@@ -51,5 +52,5 @@ footer.footer
           button(type="submit")
             i.fa-solid.fa-paper-plane
     .footer__bottom
-      p.footer__copyright #{settingWebsiteInfo.copyright ? settingWebsiteInfo.copyright : `© 2024 ${settingWebsiteInfo.websiteName || 'TuanVivu'}. All rights reserved.`}
+      p.footer__copyright #{settingWebsiteInfo.copyright ? settingWebsiteInfo.copyright : `© 2024 ${settingWebsiteInfo.websiteName || 'VNVIVU'}. All rights reserved.`}
 // End Footer

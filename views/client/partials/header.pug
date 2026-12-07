@@ -20,11 +20,9 @@ header.header(class=(!isHome ? "header--normal" : ""))
 
       // Logo
       .inner-logo
-        a(href="/")
-          img(
-            alt=settingWebsiteInfo.websiteName || "Logo"
-            src=settingWebsiteInfo.logo || "/assets/images/logo.png"
-          )
+        a.inner-logo-text(href="/")
+          span.logo-vn VN
+          span.logo-vivu VIVU
 
       // Menu
       nav.inner-menu
