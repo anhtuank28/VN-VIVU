@@ -3,7 +3,7 @@
   const resultPanel = document.getElementById("qz-result-panel");
   if (!wizardEl || !resultPanel) return;
 
-  const SESSION_KEY = "tuanvivu_quiz_progress";
+  const SESSION_KEY = "vnvivu_quiz_progress";
   const panes = Array.from(wizardEl.querySelectorAll("[data-quiz-step]"));
   const totalSteps = panes.length;
   const stepLabelEl = document.getElementById("qz-step-label");
@@ -182,8 +182,8 @@
     wizardEl.style.display = "none";
     resultPanel.style.display = "";
 
-    if (window.TuanViVuCompare?.syncButtons) {
-      window.TuanViVuCompare.syncButtons();
+    if (window.VNVIVUCompare?.syncButtons) {
+      window.VNVIVUCompare.syncButtons();
     }
 
     document.getElementById("qz-retake-btn")?.addEventListener("click", () => {

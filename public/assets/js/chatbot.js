@@ -1,5 +1,5 @@
 // =====================================================
-// TuanViVu Luxury Travel Concierge Client Logic
+// VNVIVU Luxury Travel Concierge Client Logic
 // =====================================================
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -18,8 +18,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (!triggerBtn || !windowEl) return;
 
-  const STORAGE_KEY = "tuanvivu_concierge_history";
-  const TEASER_STORAGE_KEY = "tuanvivu_teaser_dismissed";
+  const STORAGE_KEY = "vnvivu_concierge_history";
+  const TEASER_STORAGE_KEY = "vnvivu_teaser_dismissed";
   let chatHistory = [];
 
   // Mini Concierge Avatar SVG

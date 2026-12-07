@@ -13,7 +13,7 @@
   const childrenInput = document.getElementById("tp-children");
   const noteInput = document.getElementById("tp-note");
 
-  const RECENT_STORAGE_KEY = "tuanvivu_ai_recent_plans";
+  const RECENT_STORAGE_KEY = "vnvivu_ai_recent_plans";
 
   const escapeHtml = (str = "") => {
     return String(str)
@@ -378,7 +378,7 @@
         `;
             })
             .join("")
-        : `<p style="color: #57534E; font-size: 13.5px; margin: 0;">Hiện TuanViVu chưa có tour trọn gói phù hợp điểm đến này — bạn có thể tham khảo lịch trình tự túc gợi ý bên trên hoặc thử chọn điểm đến khác.</p>`;
+        : `<p style="color: #57534E; font-size: 13.5px; margin: 0;">Hiện VNVIVU chưa có tour trọn gói phù hợp điểm đến này — bạn có thể tham khảo lịch trình tự túc gợi ý bên trên hoặc thử chọn điểm đến khác.</p>`;
 
     const days = planData.days || [];
     const dayTabsHtml =
@@ -652,8 +652,8 @@
       }
     });
 
-    if (window.TuanViVuCompare?.syncButtons) {
-      window.TuanViVuCompare.syncButtons();
+    if (window.VNVIVUCompare?.syncButtons) {
+      window.VNVIVUCompare.syncButtons();
     }
   };
 

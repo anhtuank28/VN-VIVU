@@ -1,6 +1,6 @@
 /**
  * =====================================================
- * Kịch bản kiểm thử tự động Tính năng Chatbot AI TuanViVu
+ * Kịch bản kiểm thử tự động Tính năng Chatbot AI VNVIVU
  * Run: node tests/chatbot.test.js
  * =====================================================
  */
@@ -9,7 +9,7 @@ const geminiHelper = require("../helpers/gemini.helper");
 
 const runTests = async () => {
   console.log("==================================================");
-  console.log("🚀 BẮT ĐẦU KIỂM THỬ TÍNH NĂNG CHATBOT AI TUANVIVU");
+  console.log("🚀 BẮT ĐẦU KIỂM THỬ TÍNH NĂNG CHATBOT AI VNVIVU");
   console.log("==================================================\n");
 
   let passed = 0;
@@ -48,9 +48,9 @@ const runTests = async () => {
   ];
 
   const mockWebsiteInfo = {
-    websiteName: "TuanViVu Travel",
+    websiteName: "VNVIVU Travel",
     phone: "0987.654.321",
-    email: "hotro@tuanvivu.com"
+    email: "hotro@vnvivu.com"
   };
 
   // ------------------------------------------------------------------
@@ -114,7 +114,7 @@ const runTests = async () => {
       websiteInfo: mockWebsiteInfo
     });
     const politeRefusal = guardrailResult.text.includes("chỉ được đào tạo chuyên sâu");
-    assert(politeRefusal, "Bot từ chối lịch sự và quay trở lại chủ đề tư vấn du lịch TuanViVu");
+    assert(politeRefusal, "Bot từ chối lịch sự và quay trở lại chủ đề tư vấn du lịch VNVIVU");
   } catch (err) {
     assert(false, "Test 3 ném lỗi", err.message);
   }

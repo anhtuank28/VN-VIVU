@@ -1,5 +1,5 @@
 (() => {
-  const STORAGE_KEY = "tuanvivu_compare_tours";
+  const STORAGE_KEY = "vnvivu_compare_tours";
   const MAX_ITEMS = 3;
 
   const escapeHtml = (str = "") =>
@@ -219,7 +219,7 @@
     }
   });
 
-  window.TuanViVuCompare = {
+  window.VNVIVUCompare = {
     getList,
     toggleTour,
     removeTour,

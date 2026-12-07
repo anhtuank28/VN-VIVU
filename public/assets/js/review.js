@@ -1,5 +1,5 @@
 // ============================================================
-// TuanViVu - Tour Reviews & Rating Client Logic
+// VNVIVU - Tour Reviews & Rating Client Logic
 // ============================================================
 
 document.addEventListener("DOMContentLoaded", () => {
